@@ -12,7 +12,7 @@
 <header class="nav"><div class="wrap">
   <strong>LiDAR &amp; Mesoamerican architecture</strong>
   <nav>
-    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#gallery">Gallery</a>
+    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#sweep5m">5 m sweep</a><a href="#gallery">Gallery</a>
     <a href="#results">Results</a><a href="#ethics">Heritage &amp; ethics</a><a href="#credits">Credits</a>
   </nav>
 </div></header>
@@ -31,46 +31,46 @@
 <section id="abstract">
   <h2>Abstract</h2>
   <p class="lead">This is an independent research project, carried out by Silas together with an AI agent pipeline built on Claude. It asks a simple question: how much ancient architecture is still hidden in LiDAR data that is already public? Airborne LiDAR fires laser pulses from an aircraft; the few pulses that reach the ground beneath the forest reveal the shape of the terrain, including house mounds, platforms, pyramids, causeways and reservoirs built by Maya and neighbouring Mesoamerican societies.</p>
-  <p class="lead">The pipeline starts from raw point clouds and builds its own bare-earth terrain models, then converts them into relief visualizations (hillshade, slope, sky-view factor, openness and local relief) that make low mounds stand out. A neural-network detector, trained on a published, expert-labelled Maya benchmark, finds candidate house mounds, platforms and pyramids in those visualizations. It has been applied to 0.5 m airborne data and to 5 m national elevation models. A second stage uses an AI reviewer to judge each candidate from images, and a final stage compares survivors with published site records so that already-known places are flagged as such.</p>
+  <p class="lead">The work runs on two tracks. On the <strong>0.5 m track</strong> the pipeline starts from raw point clouds and builds its own bare-earth terrain models, then converts them into relief visualizations (hillshade, slope, sky-view factor, openness and local relief) that make low mounds stand out. A neural-network detector, trained on a published, expert-labelled Maya benchmark, finds candidate house mounds, platforms and pyramids in those visualizations. This track is detailed but covers only hundreds of square kilometres.</p>
+  <p class="lead">The <strong>5 m track</strong> is the national-scale sweep. It uses Mexico's LiDAR-derived 5 m terrain models from INEGI and covers roughly 103,000 km&sup2;, hundreds of times more ground. At 5 m a house mound is only a couple of pixels, so this track looks for larger structures and groups: pyramids, platforms and plaza or mound groups. A small neural network ranks about 245,000 terrain tiles, an AI judge working to written geomorphological rules examines the best-ranked ~2,500, and survivors are re-checked and compared with published site records. Both tracks end with an AI review and a prior-record check, so that already-known places are flagged as such.</p>
   <p class="lead">All results are candidates. None has been verified in the field, no one has visited any location, and every candidate is withheld pending review by qualified archaeologists and the relevant heritage authorities. This site shows method, validation and aggregate results only, and uses imagery of well-known, published sites.</p>
   <div class="stats">
     <div class="stat"><b>1.5 cm</b>median height difference between our terrain model and the published reference on the same strip<br><small>99.6% coverage of the reference area</small></div>
     <div class="stat"><b>0.781</b>detector average precision on the public Chactún benchmark<br><small>held-out test chips, never trained on (IoU 0.3)</small></div>
+    <div class="stat"><b>~103,000 km&sup2;</b>of 5 m national terrain data screened<br><small>about 245,000 tiles ranked, ~2,500 judged</small></div>
+    <div class="stat"><b>P 1.00 / R 0.67</b>AI judge on blind-test 5 m complexes<br><small>p &ge; 0.6; small sample (see the 5 m section)</small></div>
     <div class="stat"><b>0</b>locations published<br><small>candidates stay with qualified experts</small></div>
   </div>
 </section>
 
 <section id="method">
   <h2>Method</h2>
-  <p class="lead">Six stages turn a cloud of laser returns into a short list of candidates, each with its own check.</p>
-  <div class="pipe">
-  <svg viewBox="0 0 960 150" role="img" aria-label="Pipeline: point cloud, ground terrain model, relief visualizations, detector, AI review, prior-record check" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
-    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6b4f"/></marker></defs>
-    <g fill="#fffdf8" stroke="#2f6b4f" stroke-width="1.5">
-      <rect x="6" y="30" width="136" height="84" rx="10"/><rect x="170" y="30" width="136" height="84" rx="10"/>
-      <rect x="334" y="30" width="136" height="84" rx="10"/><rect x="498" y="30" width="136" height="84" rx="10"/>
-      <rect x="662" y="30" width="136" height="84" rx="10"/><rect x="826" y="30" width="128" height="84" rx="10"/>
-    </g>
-    <g stroke="#2f6b4f" stroke-width="2" marker-end="url(#ar)">
-      <line x1="144" y1="72" x2="168" y2="72"/><line x1="308" y1="72" x2="332" y2="72"/><line x1="472" y1="72" x2="496" y2="72"/>
-      <line x1="636" y1="72" x2="660" y2="72"/><line x1="800" y1="72" x2="824" y2="72"/>
-    </g>
-    <g fill="#1d2320" text-anchor="middle" font-size="14" font-weight="600">
-      <text x="74" y="62">1. Point</text><text x="74" y="80">cloud</text>
-      <text x="238" y="62">2. Ground</text><text x="238" y="80">terrain model</text>
-      <text x="402" y="62">3. Relief</text><text x="402" y="80">visualizations</text>
-      <text x="566" y="62">4. Neural-net</text><text x="566" y="80">detector</text>
-      <text x="730" y="62">5. AI</text><text x="730" y="80">review</text>
-      <text x="890" y="62">6. Prior-record</text><text x="890" y="80">check</text>
-    </g>
-    <g fill="#5b655f" text-anchor="middle" font-size="11">
-      <text x="74" y="100">laser returns</text><text x="238" y="100">bare earth, 0.5 m</text>
-      <text x="402" y="100">hillshade, slope, SVF</text><text x="566" y="100">mounds, platforms</text>
-      <text x="730" y="100">image-based verdict</text><text x="890" y="100">published records</text>
-    </g>
-    <text x="480" y="16" text-anchor="middle" font-size="12" fill="#5b655f">Candidates are withheld; only aggregate results are reported</text>
-  </svg>
+  <p class="lead">Two tracks turn public LiDAR into a short list of candidates, each stage with its own check. The 0.5 m track works from raw laser returns; the 5 m track works from national terrain models and covers far more ground.</p>
+  <div class="pipe" role="group" aria-label="The two processing tracks">
+    <div class="track">
+      <h3>Track A: 0.5 m airborne data (detailed, small areas)</h3>
+      <ol class="steps">
+        <li><b>1. Point cloud</b><small>laser returns</small></li>
+        <li><b>2. Ground terrain model</b><small>bare earth, 0.5 m</small></li>
+        <li><b>3. Relief visualizations</b><small>hillshade, slope, SVF</small></li>
+        <li><b>4. Neural-net detector</b><small>mounds, platforms</small></li>
+        <li><b>5. AI review</b><small>image-based verdict</small></li>
+        <li><b>6. Prior-record check</b><small>published records</small></li>
+      </ol>
+    </div>
+    <div class="track">
+      <h3>Track B: 5 m national terrain models (broad, whole regions)</h3>
+      <ol class="steps">
+        <li><b>1. 5 m terrain tiles</b><small>INEGI, ~1.3 km tiles</small></li>
+        <li><b>2. CNN tile scorer</b><small>ranks every tile</small></li>
+        <li><b>3. AI judge, written rules</b><small>drainage, background, count, floodplain</small></li>
+        <li><b>4. Re-check + satellite cross-check</b><small>when the judge flags doubt</small></li>
+        <li><b>5. Prior-record check</b><small>published records</small></li>
+      </ol>
+    </div>
+    <p class="pipe-note">Candidates are withheld; only aggregate results are reported.</p>
   </div>
+  <h3>Track A in detail (0.5 m)</h3>
   <ol>
     <li><strong>Point cloud.</strong> Public airborne LiDAR, including NASA G-LiHT flown in 2013 and national elevation data at 0.5 m and 5 m.</li>
     <li><strong>Ground terrain model.</strong> Ground returns are isolated and interpolated onto a regular grid; cells with no real data nearby are left empty rather than guessed.</li>
@@ -90,6 +90,60 @@
     <li><strong>Detector.</strong> On the held-out test split of the public Chactún benchmark (329 chips) average precision at IoU 0.3 is 0.781.</li>
     <li><strong>Honest limits.</strong> Detectors over-flag natural rises and sinkholes, and aguadas (seasonal ponds) are the hardest class. This is why every candidate passes review and a prior-record check, and none is treated as a discovery until experts say so.</li>
   </ul>
+</section>
+
+<section id="sweep5m">
+  <h2>The 5 m national sweep</h2>
+  <p class="lead">Most of the ground covered by this project, and most of the large-structure candidates, come from the 5 m track. Mexico's national statistics and geography institute, INEGI, publishes terrain models derived from airborne LiDAR at 5 m resolution for much of the country. They are coarser than the 0.5 m data, but they are free to use and they cover entire regions, so a method that works on them can search an area that would take decades to survey on foot.</p>
+
+  <h3>What 5 m can and cannot show</h3>
+  <p class="lead">At 5 m a house mound is two or three pixels wide and disappears. What does show up is larger architecture: pyramids, platforms, and plaza or mound groups with steep, sharp-edged mounds. So this track asks a site-level question of whole tiles about 1.3 km across, not a mound-level question. Sparse groups of small features are mostly invisible at this resolution, and that is a limit of the data, not a quirk of the method.</p>
+
+  <h3>Method</h3>
+  <ol>
+    <li><strong>Tile scoring.</strong> Each tile is described by three channels (relief against a smooth regional surface, relief against a finer local surface, and slope). A small convolutional network (a ResNet-18) ranks every tile. It was trained on sheets inside the footprint of a published database of ceremonial complexes (Inomata et al. 2021). On held-out sheets it reaches a ROC AUC of 0.967 and an average precision of 0.852, and the top 5% of tiles contain 88% of the positives. About 245,000 tiles over roughly 103,000 km&sup2; were ranked in 29 regional sweeps.</li>
+    <li><strong>Judging under written rules.</strong> About 2,500 of the highest-scoring tiles were shown to a calibrated AI judge at three scales, each as an exaggerated hillshade beside a local-relief image. The judge works to written geomorphological rules, revised whenever a test exposed a failure, and reads a short regional context note before each batch (for example, rounded earthen mounds are expected on alluvial plains but not in stone-built karst country).</li>
+    <li><strong>Re-check and satellite cross-check.</strong> Every candidate above the bar is re-examined by a fresh judge. Where the first judge flagged a doubt (a possible cattle mound, tank, tree clump or village), a second judge compares the relief with current satellite imagery. Blind judging stays LiDAR-only so the calibration figures stay valid.</li>
+    <li><strong>Prior-record check.</strong> Survivors are labelled against published records as new, possibly new, probably known, or unchecked where coverage ends.</li>
+  </ol>
+  <figure class="chartfig"><img src="img/chart-funnel.png" loading="lazy" alt="Bar chart on a log scale: about 245,000 tiles ranked, about 2,500 judged, 110 logged 5 m candidate entries" width="1224" height="561"><figcaption>The 5 m funnel, rough aggregates on a log scale. The 110 logged entries include features that turned out to be already published, which count as validation, and a few that were rejected on re-check.</figcaption></figure>
+
+  <h3>The four written tests</h3>
+  <p class="lead">Early in the sweep, most first-pass "complexes" on one plain failed a strict re-check: they were natural erosion forms. Every 5 m judgement now has to answer four questions in writing:</p>
+  <ul>
+    <li><strong>Drainage.</strong> Do the low lines between raised blocks join the stream network or run in parallel like gullies? If so, the blocks are erosion remnants.</li>
+    <li><strong>Background.</strong> Does the surrounding landscape, a few kilometres around, look the same? Architecture differs from its background.</li>
+    <li><strong>Count.</strong> How many discrete, steep-sided mounds with closed outlines are there? Fewer than three means a structure or terrain, not a complex.</li>
+    <li><strong>Floodplain.</strong> Are the bumps stretched out along a channel (levees, scroll bars) or compact (mounds)?</li>
+  </ul>
+  <p class="lead">A recall rule was added later, because strict rules missed real sites: many lowland sites are dispersed fields of small round mounds with no plaza. Five or more discrete steep-sided mounds close together that pass the drainage and background tests count as a complex. A settled-plain caveat caps the score where villages, ranch compounds or fence-line trees could explain the dots.</p>
+
+  <h3>Calibration</h3>
+  <p class="lead">The judge was tested blind on sets of tiles with known answers. With the first prompts it almost never called a false positive but missed most real examples (precision 1.00, recall 0.33 for 5 m complexes). After the prompts were rewritten and re-tested on a fresh set, 5 m complexes reached <strong>precision 1.00 and recall 0.67 at p &ge; 0.6</strong>, and precision 1.00 and recall 0.89 at p &ge; 0.5. On a 12-tile held-out test it found 5 of 6 real complexes and passed none of the 6 traps. On 22 random tiles it passed none of 11 traps and empty tiles; tiles holding only a few small features were mostly missed, as expected at 5 m.</p>
+  <figure class="chartfig"><img src="img/chart-calibration.png" loading="lazy" alt="Left: precision and recall of the 5 m judge before and after the rewrite. Right: held-out results, 5 of 6 real complexes found, 0 of 11 traps passed, 4 of 8 dispersed fields held on a satellite check" width="1258" height="595"><figcaption>Blind-test calibration of the 5 m judge. Sample sizes are small (a few dozen tiles per set), so treat the figures as directional.</figcaption></figure>
+
+  <h3>Honest limits</h3>
+  <ul>
+    <li><strong>Dispersed fields on settled plains are the weak point.</strong> When 8 randomly chosen confident "dispersed mound field" calls were compared with satellite imagery, 4 held, 2 weakened and 2 failed (a ranch compound, and tree clumps on a ridge). Precision for this kind of call is therefore estimated at only about 50&ndash;60%, far below the controlled test. These are areas worth checking, not individual sites.</li>
+    <li><strong>The judge is a language model.</strong> Its verdicts vary from run to run, and calibration has to be repeated after every prompt change.</li>
+    <li><strong>No field check.</strong> Everything here is a remote-sensing estimate, and no candidate has been visited.</li>
+    <li><strong>What did not help.</strong> A hand-designed plaza template scored no better than chance on real complexes (AUC 0.50 against 0.94 for the network), and a terrain-roughness prefilter could not discard more than about 2% of tiles without losing real positives. A scorer retrained on the judges' own labels cut false alarms among high-scoring tiles by about 2.5 times, but it is not yet adopted.</li>
+  </ul>
+
+  <h3>Common false positives at 5 m</h3>
+  <ul>
+    <li><strong>Gullied hilltops and ridges</strong> between parallel gullies, which can look like a ring of mounds around a plaza.</li>
+    <li><strong>Levees, meander scroll bars and bank blocks</strong> on floodplains.</li>
+    <li><strong>Modern reservoirs</strong> with embankments and straight ditches.</li>
+    <li><strong>Cattle-refuge mounds</strong> and other modern earthworks on pasture, and neat raised well pads.</li>
+  </ul>
+  <p class="lead">Three generic examples of natural and modern features that fooled a first pass and were rejected on re-check are shown below. They are not sites.</p>
+  <div class="pair three">
+    <figure><img src="img/fp-1.jpg" loading="lazy" alt="Hillshade and relief image of a dissected hilltop with rounded knobs around a flatter centre" width="788" height="390"><figcaption>A hilltop cut by radial gullies. The "mounds" are erosion remnants, and the gaps between them open into the drainage.</figcaption></figure>
+    <figure><img src="img/fp-3.jpg" loading="lazy" alt="Hillshade and relief image of ridges between parallel gullies on a terrace" width="788" height="390"><figcaption>Ridges between parallel gullies. Every raised block follows the drainage direction.</figcaption></figure>
+    <figure><img src="img/fp-4.jpg" loading="lazy" alt="Hillshade and relief image of a modern reservoir with an embankment" width="788" height="390"><figcaption>A modern reservoir with a smooth embankment and straight ditches.</figcaption></figure>
+  </div>
+  <p class="credit">Each panel pair: 5 m hillshade (left) and local relief (right) from INEGI LiDAR-derived terrain models, our own processing. Location withheld; scale bars, north arrows and metadata removed.</p>
 </section>
 
 <section id="gallery">
@@ -122,7 +176,8 @@
 
 <section id="results">
   <h2>Results, in aggregate</h2>
-  <p class="lead">So far the detector and review chain has been run over hundreds of square kilometres of 0.5 m airborne data and a larger area of 5 m national elevation data. It has flagged dozens of candidate structures and complexes for expert review. Many flagged items turn out to be modern features or natural terrain, and a number are probably already known. Counts are deliberately given only in aggregate, with no regions attached, and nothing here should be read as a claim of discovery.</p>
+  <p class="lead">Both tracks are summarised here in aggregate only: no counts by region, and no region names attached to candidates. So far the 0.5 m detector and review chain has been run over hundreds of square kilometres of airborne data, and the 5 m sweep over about 103,000 km&sup2; of national terrain models. Together they have produced 254 logged candidate entries (144 on the 0.5 m track, 110 on the 5 m track). The 0.5 m entries are mostly single house mounds and recoveries of mapped architecture; the 5 m entries are mostly larger structures and mound groups.</p>
+  <p class="lead">Roughly four in ten of all entries (104 of 254) coincide with features already in published records. These are not failures: they are the best evidence that the pipeline finds real architecture. Another group is possibly or probably new relative to the one database we could check, and a further group lies beyond the coverage of any record we could consult. Several entries were rejected on re-check. "New" here means new relative to that database, not new to archaeology, and nothing should be read as a claim of discovery. Dispersed mound fields on settled plains are the weakest class (see the 5 m section).</p>
   <p class="lead">Detector and reviewer are still being improved: newer candidate models are tested on a frozen benchmark and promoted only if they find sites better than the current one.</p>
 </section>
 
@@ -144,7 +199,8 @@
   <ul class="credits">
     <li><strong>NASA G-LiHT</strong> (Goddard's LiDAR, Hyperspectral and Thermal Imager) airborne LiDAR over the Yucatán Peninsula, 2013; reprocessed by Britton and hosted by OpenTopography, licensed CC BY 4.0. See Cook et al. 2013, <em>Remote Sensing</em> 5:4045.</li>
     <li><strong>Chactún benchmark:</strong> Kokalj et al. 2023, "Machine learning-ready remote sensing data for Maya archaeology", <em>Scientific Data</em> 10:558, doi:10.1038/s41597-023-02455-x; data on figshare, CC BY 4.0. Tiles shown here are re-saved crops, plus our own label outlines drawn from the published masks.</li>
-    <li><strong>INEGI</strong> (Instituto Nacional de Estadística y Geografía) national elevation data, used under the Términos de Libre Uso. No INEGI-derived imagery is shown on this site.</li>
+    <li><strong>INEGI</strong> (Instituto Nacional de Estadística y Geografía), LiDAR-derived 5 m terrain models, used under the Términos de Libre Uso. The three generic false-positive panels in the 5 m section are our own hillshade and relief renders of INEGI data; their location is not disclosed.</li>
+    <li><strong>Prior records:</strong> Inomata et al. 2021, "Origins and spread of formal ceremonial complexes in the Olmec and Maya regions revealed by airborne lidar", <em>Nature Human Behaviour</em> 5:1487&ndash;1501. Cited only; no data from it is shown.</li>
     <li>Other openly licensed LiDAR from OpenTopography (CC BY 4.0) was also processed; no imagery from it is shown here.</li>
   </ul>
   <p>Software and analysis: Silas, with an AI agent pipeline built on Claude (Anthropic). This is independent research and is not affiliated with, or endorsed by, any institution named above.</p>
