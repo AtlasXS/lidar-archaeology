@@ -12,7 +12,7 @@
 <header class="nav"><div class="wrap">
   <strong>LiDAR &amp; Mesoamerican architecture</strong>
   <nav>
-    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#sweep5m">5 m sweep</a><a href="#gallery">Gallery</a>
+    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#sweep5m">5 m sweep</a><a href="#gallery">Candidates</a><a href="#training">Training</a>
     <a href="#results">Results</a><a href="#ethics">Heritage &amp; ethics</a><a href="#credits">Credits</a>
   </nav>
 </div></header>
@@ -33,7 +33,7 @@
   <p class="lead">This is an independent research project, carried out by Silas together with an AI agent pipeline built on Claude. It asks a simple question: how much ancient architecture is still hidden in LiDAR data that is already public? Airborne LiDAR fires laser pulses from an aircraft; the few pulses that reach the ground beneath the forest reveal the shape of the terrain, including house mounds, platforms, pyramids, causeways and reservoirs built by Maya and neighbouring Mesoamerican societies.</p>
   <p class="lead">The work runs on two tracks. On the <strong>0.5 m track</strong> the pipeline starts from raw point clouds and builds its own bare-earth terrain models, then converts them into relief visualizations (hillshade, slope, sky-view factor, openness and local relief) that make low mounds stand out. A neural-network detector, trained on a published, expert-labelled Maya benchmark, finds candidate house mounds, platforms and pyramids in those visualizations. This track is detailed but covers only hundreds of square kilometres.</p>
   <p class="lead">The <strong>5 m track</strong> is the national-scale sweep. It uses Mexico's LiDAR-derived 5 m terrain models from INEGI and covers roughly 103,000 km&sup2;, hundreds of times more ground. At 5 m a house mound is only a couple of pixels, so this track looks for larger structures and groups: pyramids, platforms and plaza or mound groups. A small neural network ranks about 245,000 terrain tiles, an AI judge working to written geomorphological rules examines the best-ranked ~2,500, and survivors are re-checked and compared with published site records. Both tracks end with an AI review and a prior-record check, so that already-known places are flagged as such.</p>
-  <p class="lead">All results are candidates. None has been verified in the field, no one has visited any location, and every candidate is withheld pending review by qualified archaeologists and the relevant heritage authorities. This site shows method, validation and aggregate results only, and uses imagery of well-known, published sites.</p>
+  <p class="lead">All results are candidates. None has been verified in the field, no one has visited any location, and every candidate is withheld pending review by qualified archaeologists and the relevant heritage authorities. This site shows method, validation and aggregate results only, and shows candidate images only with orientation altered and no scale or location; other images are of well-known, published sites.</p>
   <div class="stats">
     <div class="stat"><b>1.5 cm</b>median height difference between our terrain model and the published reference on the same strip<br><small>99.6% coverage of the reference area</small></div>
     <div class="stat"><b>0.781</b>detector average precision on the public Chactún benchmark<br><small>held-out test chips, never trained on (IoU 0.3)</small></div>
@@ -90,6 +90,12 @@
     <li><strong>Detector.</strong> On the held-out test split of the public Chactún benchmark (329 chips) average precision at IoU 0.3 is 0.781.</li>
     <li><strong>Honest limits.</strong> Detectors over-flag natural rises and sinkholes, and aguadas (seasonal ponds) are the hardest class. This is why every candidate passes review and a prior-record check, and none is treated as a discovery until experts say so.</li>
   </ul>
+  <h3>Our render versus a published reference</h3>
+  <div class="pair">
+    <figure><img src="img/fig-13.jpg" loading="lazy" alt="Our combined relief image of a G-LiHT strip, with mounds in bright green" width="900" height="900"><figcaption>Our combined relief image for a NASA G-LiHT forest-survey strip; mounds appear bright.</figcaption></figure>
+    <figure><img src="img/fig-14.jpg" loading="lazy" alt="Published reference relief image of the same strip" width="900" height="900"><figcaption>The published reference relief image (Britton, G1) of the same strip: the same mounds and platforms appear in the same places.</figcaption></figure>
+  </div>
+  <p class="credit">Strip imagery: NASA G-LiHT, Britton reprocessing via OpenTopography, CC BY 4.0. Location of the strip is not disclosed.</p>
 </section>
 
 <section id="sweep5m">
@@ -147,17 +153,34 @@
 </section>
 
 <section id="gallery">
-  <h2>Gallery</h2>
-  <p class="lead">Relief renders of published sites and public strips. The first nine are tiles from the openly licensed Chactún benchmark (a composite of sky-view factor, openness and slope); no scale, coordinates or north arrow are shown.</p>
+  <h2>Gallery: candidates flagged by the detector</h2>
+  <p class="lead">These fourteen images are candidates flagged by the detector and the AI review that do not match any published record we could check. They are <strong>unverified</strong>, and their locations are withheld. Each is a LiDAR relief image only, cropped to the feature. To prevent matching against the terrain, <strong>every image has had its orientation altered</strong> (rotated and/or mirrored), and <strong>no scale, coordinates or place names are given</strong>. Four are at 0.5 m resolution and ten come from 5 m national elevation data. Some are probably natural or modern features; none is claimed to be a site.</p>
   <div class="grid">
-    <figure><img src="img/fig-02.jpg" loading="lazy" alt="Courtyard group with a large rectangular platform" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: range structures around open courtyards.</figcaption></figure>
-    <figure><img src="img/fig-03.jpg" loading="lazy" alt="Dense architectural group on a terraced rise" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: a dense group of buildings beside a terraced rise.</figcaption></figure>
-    <figure><img src="img/fig-04.jpg" loading="lazy" alt="Large platforms facing each other across a plaza" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: large platforms facing each other across an open space.</figcaption></figure>
-    <figure><img src="img/fig-05.jpg" loading="lazy" alt="Cluster of buildings and platforms" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: a building cluster (labelled version below).</figcaption></figure>
-    <figure><img src="img/fig-06.jpg" loading="lazy" alt="Terraced hill with buildings on its summit" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: a terraced rise with buildings on its upper surface.</figcaption></figure>
-    <figure><img src="img/fig-07.jpg" loading="lazy" alt="Two large rounded mounds beside an enclosure" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: two large rounded structures beside a smaller enclosure.</figcaption></figure>
-    <figure><img src="img/fig-08.jpg" loading="lazy" alt="Interlocked building complex" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: an interlocked complex of many small rooms.</figcaption></figure>
-    <figure><img src="img/fig-09.jpg" loading="lazy" alt="Large complex around a central open space" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: structures arranged around a central open space.</figcaption></figure>
+    <figure><img src="img/cand-01.jpg" loading="lazy" alt="Relief image of a scatter of rounded mounds" width="660" height="660"><figcaption>Candidate scatter of rounded mounds across open ground (5 m national elevation data). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-02.jpg" loading="lazy" alt="Slope map showing a group of ring-shaped mounds" width="880" height="880"><figcaption>Candidate mound group around an open space (0.5 m airborne LiDAR, slope map). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-03.jpg" loading="lazy" alt="Relief image of platforms and mounds on a low rise" width="660" height="660"><figcaption>Candidate group of platforms and mounds on a low rise (5 m national elevation data). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-04.jpg" loading="lazy" alt="Relief image of platforms around an open area" width="660" height="660"><figcaption>Candidate group of platforms around an open area (5 m national elevation data). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-05.jpg" loading="lazy" alt="Relief image of oval mounds and platforms" width="400" height="400"><figcaption>Candidate row of oval mounds and platforms (0.5 m airborne LiDAR). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-06.jpg" loading="lazy" alt="Relief image of a cluster of rectangular platforms" width="660" height="660"><figcaption>Candidate cluster of rectangular platforms (5 m national elevation data). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-07.jpg" loading="lazy" alt="Relief image of raised blocks and mounds" width="660" height="660"><figcaption>Candidate cluster of raised blocks and mounds (5 m national elevation data). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-08.jpg" loading="lazy" alt="Slope map showing three large ring-shaped mounds" width="880" height="880"><figcaption>Candidate trio of large mounds with smaller mounds nearby (0.5 m airborne LiDAR, slope map). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-09.jpg" loading="lazy" alt="Relief image of an irregular platform complex" width="660" height="660"><figcaption>Candidate irregular platform complex beside smaller mounds (5 m national elevation data). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-10.jpg" loading="lazy" alt="Relief image of a mound group with an elongated platform" width="660" height="660"><figcaption>Candidate mound group with an elongated platform (5 m national elevation data). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-11.jpg" loading="lazy" alt="Relief image of three mounds around an open patio" width="560" height="560"><figcaption>Candidate small group of three mounds around an open patio (0.5 m airborne LiDAR). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-12.jpg" loading="lazy" alt="Relief image of platforms with adjoining mounds" width="660" height="660"><figcaption>Candidate platforms with adjoining mounds (5 m national elevation data). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-13.jpg" loading="lazy" alt="Relief image of a tight cluster of steep-sided mounds" width="660" height="660"><figcaption>Candidate tight cluster of steep-sided mounds (5 m national elevation data). Unverified.</figcaption></figure>
+    <figure><img src="img/cand-14.jpg" loading="lazy" alt="Relief image of a small group of mounds and low platforms" width="660" height="660"><figcaption>Candidate small group of mounds and low platforms (5 m national elevation data). Unverified.</figcaption></figure>
+  </div>
+  <p class="credit">5 m images: INEGI LiDAR-derived terrain models (Términos de Libre Uso). 0.5 m images: airborne LiDAR from NCALM and NASA G-LiHT via OpenTopography (CC BY 4.0). Our own processing; text, scale bars, north arrows and metadata removed.</p>
+</section>
+
+<section id="training">
+  <h2>How the detector is trained</h2>
+  <p class="lead">The detector learns from an openly licensed, expert-labelled benchmark from the Chactún study area (Kokalj et al. 2023, CC BY 4.0), shown below as composite relief tiles (sky-view factor, openness and slope). These are published sites, shown here only to explain the method; no scale, coordinates or north arrow are shown.</p>
+  <div class="pair three">
+    <figure><img src="img/fig-02.jpg" loading="lazy" alt="Courtyard group with a large rectangular platform" width="760" height="760"><figcaption>Benchmark tile: range structures around open courtyards.</figcaption></figure>
+    <figure><img src="img/fig-03.jpg" loading="lazy" alt="Dense architectural group on a terraced rise" width="760" height="760"><figcaption>Benchmark tile: a dense group of buildings beside a terraced rise.</figcaption></figure>
+    <figure><img src="img/fig-04.jpg" loading="lazy" alt="Large platforms facing each other across a plaza" width="760" height="760"><figcaption>Benchmark tile: large platforms facing each other across an open space.</figcaption></figure>
   </div>
 
   <h3>Before and after: what the labels mean</h3>
@@ -165,13 +188,7 @@
     <figure><img src="img/fig-05.jpg" loading="lazy" alt="Unlabelled relief tile" width="760" height="760"><figcaption>Relief tile as the network sees it.</figcaption></figure>
     <figure><img src="img/fig-10.jpg" loading="lazy" alt="Same tile with published expert labels outlined: buildings in red, platforms in blue" width="760" height="760"><figcaption>The same tile with the published expert labels outlined (red: buildings, blue: platforms). These labels teach the detector.</figcaption></figure>
   </div>
-
-  <h3>Our render versus a published reference</h3>
-  <div class="pair">
-    <figure><img src="img/fig-13.jpg" loading="lazy" alt="Our combined relief image of a G-LiHT strip, with mounds in bright green" width="900" height="900"><figcaption>Our combined relief image for a NASA G-LiHT forest-survey strip; mounds appear bright.</figcaption></figure>
-    <figure><img src="img/fig-14.jpg" loading="lazy" alt="Published reference relief image of the same strip" width="900" height="900"><figcaption>The published reference relief image (Britton, G1) of the same strip: the same mounds and platforms appear in the same places.</figcaption></figure>
-  </div>
-  <p class="credit">Strip imagery: NASA G-LiHT, Britton reprocessing via OpenTopography, CC BY 4.0. Tiles: Kokalj et al. 2023, CC BY 4.0. Location of the strip is not disclosed.</p>
+  <p class="credit">Tiles: Kokalj et al. 2023, CC BY 4.0; label outlines drawn from the published masks.</p>
 </section>
 
 <section id="results">
@@ -186,7 +203,7 @@
   <div class="notice">
     <strong>Please do not ask for locations.</strong>
     <ul>
-      <li>No coordinates, maps, or location-identifying images are published here, and the images shown have scale bars, axes and file metadata removed.</li>
+      <li>No coordinates, maps, or location-identifying images are published here, and candidate images have their orientation altered (rotated and/or mirrored) and carry no scale, axes, text or file metadata, so they cannot be matched to the terrain.</li>
       <li>All candidate structures are unverified and withheld pending review by qualified archaeologists and Mexico's INAH, or the equivalent authority elsewhere.</li>
       <li>The work is desk-based. No site has been visited, excavated or disturbed.</li>
       <li>Looting of unprotected sites is a real harm. Any request for locations will be declined.</li>
@@ -201,7 +218,7 @@
     <li><strong>Chactún benchmark:</strong> Kokalj et al. 2023, "Machine learning-ready remote sensing data for Maya archaeology", <em>Scientific Data</em> 10:558, doi:10.1038/s41597-023-02455-x; data on figshare, CC BY 4.0. Tiles shown here are re-saved crops, plus our own label outlines drawn from the published masks.</li>
     <li><strong>INEGI</strong> (Instituto Nacional de Estadística y Geografía), LiDAR-derived 5 m terrain models, used under the Términos de Libre Uso. The three generic false-positive panels in the 5 m section are our own hillshade and relief renders of INEGI data; their location is not disclosed.</li>
     <li><strong>Prior records:</strong> Inomata et al. 2021, "Origins and spread of formal ceremonial complexes in the Olmec and Maya regions revealed by airborne lidar", <em>Nature Human Behaviour</em> 5:1487&ndash;1501. Cited only; no data from it is shown.</li>
-    <li>Other openly licensed LiDAR from OpenTopography (CC BY 4.0) was also processed; no imagery from it is shown here.</li>
+    <li><strong>NCALM / OpenTopography:</strong> 0.5 m airborne LiDAR (CC BY 4.0) was also processed; the 0.5 m candidate images are our own relief renders of it, with orientation altered and no location given.</li>
   </ul>
   <p>Software and analysis: Silas, with an AI agent pipeline built on Claude (Anthropic). This is independent research and is not affiliated with, or endorsed by, any institution named above.</p>
 </section>
