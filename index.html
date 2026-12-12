@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finding Ancient Mesoamerican Architecture in Airborne LiDAR</title>
+<meta name="description" content="An independent research project that turns public airborne LiDAR into bare-earth terrain, relief visualizations and a neural-network detector for ancient Mesoamerican architecture.">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <strong>LiDAR &amp; Mesoamerican architecture</strong>
+  <nav>
+    <a href="#abstract">Abstract</a><a href="#method">Method</a><a href="#gallery">Gallery</a>
+    <a href="#results">Results</a><a href="#ethics">Heritage &amp; ethics</a><a href="#credits">Credits</a>
+  </nav>
+</div></header>
+
+<div class="hero">
+  <img src="img/fig-01.jpg" alt="Relief visualization of airborne LiDAR over a published Maya architectural group, showing courtyards, platforms and range structures" width="1000" height="1000">
+  <div class="txt"><div class="wrap">
+    <h1>Finding Ancient Mesoamerican Architecture in Airborne LiDAR</h1>
+    <p>Teaching a neural network to read the shape of the ground, so that buried cities can be seen through the forest canopy.</p>
+  </div></div>
+  <p class="credit">Chactún benchmark tile (Kokalj et al. 2023, CC BY 4.0), from the published Chactún study area in Campeche, Mexico.</p>
+</div>
+
+<main class="wrap">
+
+<section id="abstract">
+  <h2>Abstract</h2>
+  <p class="lead">This is an independent research project, carried out by Silas together with an AI agent pipeline built on Claude. It asks a simple question: how much ancient architecture is still hidden in LiDAR data that is already public? Airborne LiDAR fires laser pulses from an aircraft; the few pulses that reach the ground beneath the forest reveal the shape of the terrain, including house mounds, platforms, pyramids, causeways and reservoirs built by Maya and neighbouring Mesoamerican societies.</p>
+  <p class="lead">The pipeline starts from raw point clouds and builds its own bare-earth terrain models, then converts them into relief visualizations (hillshade, slope, sky-view factor, openness and local relief) that make low mounds stand out. A neural-network detector, trained on a published, expert-labelled Maya benchmark, finds candidate house mounds, platforms and pyramids in those visualizations. It has been applied to 0.5 m airborne data and to 5 m national elevation models. A second stage uses an AI reviewer to judge each candidate from images, and a final stage compares survivors with published site records so that already-known places are flagged as such.</p>
+  <p class="lead">All results are candidates. None has been verified in the field, no one has visited any location, and every candidate is withheld pending review by qualified archaeologists and the relevant heritage authorities. This site shows method, validation and aggregate results only, and uses imagery of well-known, published sites.</p>
+  <div class="stats">
+    <div class="stat"><b>1.5 cm</b>median height difference between our terrain model and the published reference on the same strip<br><small>99.6% coverage of the reference area</small></div>
+    <div class="stat"><b>0.781</b>detector average precision on the public Chactún benchmark<br><small>held-out test chips, never trained on (IoU 0.3)</small></div>
+    <div class="stat"><b>0</b>locations published<br><small>candidates stay with qualified experts</small></div>
+  </div>
+</section>
+
+<section id="method">
+  <h2>Method</h2>
+  <p class="lead">Six stages turn a cloud of laser returns into a short list of candidates, each with its own check.</p>
+  <div class="pipe">
+  <svg viewBox="0 0 960 150" role="img" aria-label="Pipeline: point cloud, ground terrain model, relief visualizations, detector, AI review, prior-record check" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif">
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#2f6b4f"/></marker></defs>
+    <g fill="#fffdf8" stroke="#2f6b4f" stroke-width="1.5">
+      <rect x="6" y="30" width="136" height="84" rx="10"/><rect x="170" y="30" width="136" height="84" rx="10"/>
+      <rect x="334" y="30" width="136" height="84" rx="10"/><rect x="498" y="30" width="136" height="84" rx="10"/>
+      <rect x="662" y="30" width="136" height="84" rx="10"/><rect x="826" y="30" width="128" height="84" rx="10"/>
+    </g>
+    <g stroke="#2f6b4f" stroke-width="2" marker-end="url(#ar)">
+      <line x1="144" y1="72" x2="168" y2="72"/><line x1="308" y1="72" x2="332" y2="72"/><line x1="472" y1="72" x2="496" y2="72"/>
+      <line x1="636" y1="72" x2="660" y2="72"/><line x1="800" y1="72" x2="824" y2="72"/>
+    </g>
+    <g fill="#1d2320" text-anchor="middle" font-size="14" font-weight="600">
+      <text x="74" y="62">1. Point</text><text x="74" y="80">cloud</text>
+      <text x="238" y="62">2. Ground</text><text x="238" y="80">terrain model</text>
+      <text x="402" y="62">3. Relief</text><text x="402" y="80">visualizations</text>
+      <text x="566" y="62">4. Neural-net</text><text x="566" y="80">detector</text>
+      <text x="730" y="62">5. AI</text><text x="730" y="80">review</text>
+      <text x="890" y="62">6. Prior-record</text><text x="890" y="80">check</text>
+    </g>
+    <g fill="#5b655f" text-anchor="middle" font-size="11">
+      <text x="74" y="100">laser returns</text><text x="238" y="100">bare earth, 0.5 m</text>
+      <text x="402" y="100">hillshade, slope, SVF</text><text x="566" y="100">mounds, platforms</text>
+      <text x="730" y="100">image-based verdict</text><text x="890" y="100">published records</text>
+    </g>
+    <text x="480" y="16" text-anchor="middle" font-size="12" fill="#5b655f">Candidates are withheld; only aggregate results are reported</text>
+  </svg>
+  </div>
+  <ol>
+    <li><strong>Point cloud.</strong> Public airborne LiDAR, including NASA G-LiHT flown in 2013 and national elevation data at 0.5 m and 5 m.</li>
+    <li><strong>Ground terrain model.</strong> Ground returns are isolated and interpolated onto a regular grid; cells with no real data nearby are left empty rather than guessed.</li>
+    <li><strong>Relief visualizations.</strong> Hillshade, slope, sky-view factor, openness and local relief, each emphasising small features differently, combined into images for people and for the network.</li>
+    <li><strong>Detector.</strong> A neural network trained on the labelled Chactún benchmark, plus carefully reviewed extra examples, proposes boxes for house mounds, platforms and pyramids.</li>
+    <li><strong>AI review.</strong> An AI reviewer examines each candidate image and gives a verdict with a probability. Its calibration was measured on cases with known answers, and only confident verdicts are counted.</li>
+    <li><strong>Prior-record check.</strong> Survivors are compared with published site records and labelled as new, possibly new, probably known, or unchecked where coverage of the records ends.</li>
+  </ol>
+  <div class="pair">
+    <figure><img src="img/fig-11.jpg" loading="lazy" alt="Hillshade of our bare-earth terrain model for one forest strip" width="900" height="900"><figcaption>Our bare-earth terrain model shown as a plain hillshade: mounds are visible, but only if you know to look.</figcaption></figure>
+    <figure><img src="img/fig-12.jpg" loading="lazy" alt="Sky-view and openness style relief visualization of the same strip" width="900" height="900"><figcaption>The same terrain as a relief visualization: mounds, platforms and hollows now stand out as rings and blobs.</figcaption></figure>
+  </div>
+  <p class="credit">Both panels: NASA G-LiHT 2013 airborne LiDAR, reprocessed by Britton and hosted on OpenTopography (CC BY 4.0); our own processing.</p>
+  <h3>Validation</h3>
+  <ul>
+    <li><strong>Terrain model.</strong> Against the reference elevation model for the same strip, our median height difference is 1.5 cm (mean 2.7 cm, RMSE 5.1 cm, 95% of cells within 9.1 cm) with 99.6% coverage.</li>
+    <li><strong>Detector.</strong> On the held-out test split of the public Chactún benchmark (329 chips) average precision at IoU 0.3 is 0.781.</li>
+    <li><strong>Honest limits.</strong> Detectors over-flag natural rises and sinkholes, and aguadas (seasonal ponds) are the hardest class. This is why every candidate passes review and a prior-record check, and none is treated as a discovery until experts say so.</li>
+  </ul>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <p class="lead">Relief renders of published sites and public strips. The first nine are tiles from the openly licensed Chactún benchmark (a composite of sky-view factor, openness and slope); no scale, coordinates or north arrow are shown.</p>
+  <div class="grid">
+    <figure><img src="img/fig-02.jpg" loading="lazy" alt="Courtyard group with a large rectangular platform" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: range structures around open courtyards.</figcaption></figure>
+    <figure><img src="img/fig-03.jpg" loading="lazy" alt="Dense architectural group on a terraced rise" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: a dense group of buildings beside a terraced rise.</figcaption></figure>
+    <figure><img src="img/fig-04.jpg" loading="lazy" alt="Large platforms facing each other across a plaza" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: large platforms facing each other across an open space.</figcaption></figure>
+    <figure><img src="img/fig-05.jpg" loading="lazy" alt="Cluster of buildings and platforms" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: a building cluster (labelled version below).</figcaption></figure>
+    <figure><img src="img/fig-06.jpg" loading="lazy" alt="Terraced hill with buildings on its summit" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: a terraced rise with buildings on its upper surface.</figcaption></figure>
+    <figure><img src="img/fig-07.jpg" loading="lazy" alt="Two large rounded mounds beside an enclosure" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: two large rounded structures beside a smaller enclosure.</figcaption></figure>
+    <figure><img src="img/fig-08.jpg" loading="lazy" alt="Interlocked building complex" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: an interlocked complex of many small rooms.</figcaption></figure>
+    <figure><img src="img/fig-09.jpg" loading="lazy" alt="Large complex around a central open space" width="760" height="760"><figcaption>Benchmark tile from the Chactún study area: structures arranged around a central open space.</figcaption></figure>
+  </div>
+
+  <h3>Before and after: what the labels mean</h3>
+  <div class="pair">
+    <figure><img src="img/fig-05.jpg" loading="lazy" alt="Unlabelled relief tile" width="760" height="760"><figcaption>Relief tile as the network sees it.</figcaption></figure>
+    <figure><img src="img/fig-10.jpg" loading="lazy" alt="Same tile with published expert labels outlined: buildings in red, platforms in blue" width="760" height="760"><figcaption>The same tile with the published expert labels outlined (red: buildings, blue: platforms). These labels teach the detector.</figcaption></figure>
+  </div>
+
+  <h3>Our render versus a published reference</h3>
+  <div class="pair">
+    <figure><img src="img/fig-13.jpg" loading="lazy" alt="Our combined relief image of a G-LiHT strip, with mounds in bright green" width="900" height="900"><figcaption>Our combined relief image for a NASA G-LiHT forest-survey strip; mounds appear bright.</figcaption></figure>
+    <figure><img src="img/fig-14.jpg" loading="lazy" alt="Published reference relief image of the same strip" width="900" height="900"><figcaption>The published reference relief image (Britton, G1) of the same strip: the same mounds and platforms appear in the same places.</figcaption></figure>
+  </div>
+  <p class="credit">Strip imagery: NASA G-LiHT, Britton reprocessing via OpenTopography, CC BY 4.0. Tiles: Kokalj et al. 2023, CC BY 4.0. Location of the strip is not disclosed.</p>
+</section>
+
+<section id="results">
+  <h2>Results, in aggregate</h2>
+  <p class="lead">So far the detector and review chain has been run over hundreds of square kilometres of 0.5 m airborne data and a larger area of 5 m national elevation data. It has flagged dozens of candidate structures and complexes for expert review. Many flagged items turn out to be modern features or natural terrain, and a number are probably already known. Counts are deliberately given only in aggregate, with no regions attached, and nothing here should be read as a claim of discovery.</p>
+  <p class="lead">Detector and reviewer are still being improved: newer candidate models are tested on a frozen benchmark and promoted only if they find sites better than the current one.</p>
+</section>
+
+<section id="ethics">
+  <h2>Heritage &amp; data ethics</h2>
+  <div class="notice">
+    <strong>Please do not ask for locations.</strong>
+    <ul>
+      <li>No coordinates, maps, or location-identifying images are published here, and the images shown have scale bars, axes and file metadata removed.</li>
+      <li>All candidate structures are unverified and withheld pending review by qualified archaeologists and Mexico's INAH, or the equivalent authority elsewhere.</li>
+      <li>The work is desk-based. No site has been visited, excavated or disturbed.</li>
+      <li>Looting of unprotected sites is a real harm. Any request for locations will be declined.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="credits">
+  <h2>Data credits</h2>
+  <ul class="credits">
+    <li><strong>NASA G-LiHT</strong> (Goddard's LiDAR, Hyperspectral and Thermal Imager) airborne LiDAR over the Yucatán Peninsula, 2013; reprocessed by Britton and hosted by OpenTopography, licensed CC BY 4.0. See Cook et al. 2013, <em>Remote Sensing</em> 5:4045.</li>
+    <li><strong>Chactún benchmark:</strong> Kokalj et al. 2023, "Machine learning-ready remote sensing data for Maya archaeology", <em>Scientific Data</em> 10:558, doi:10.1038/s41597-023-02455-x; data on figshare, CC BY 4.0. Tiles shown here are re-saved crops, plus our own label outlines drawn from the published masks.</li>
+    <li><strong>INEGI</strong> (Instituto Nacional de Estadística y Geografía) national elevation data, used under the Términos de Libre Uso. No INEGI-derived imagery is shown on this site.</li>
+    <li>Other openly licensed LiDAR from OpenTopography (CC BY 4.0) was also processed; no imagery from it is shown here.</li>
+  </ul>
+  <p>Software and analysis: Silas, with an AI agent pipeline built on Claude (Anthropic). This is independent research and is not affiliated with, or endorsed by, any institution named above.</p>
+</section>
+</main>
+
+<footer><div class="wrap">Independent research project. All candidate findings are unverified. No contact details are published on this site.</div></footer>
+</body>
+</html>
