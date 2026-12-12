@@ -17,7 +17,8 @@ header.nav nav a:hover{color:var(--accent)}
 .hero h1{margin:0 0 10px;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1.12;max-width:20ch}
 .hero p{margin:0;font-size:clamp(1rem,2.4vw,1.3rem);max-width:46ch;color:#e9efe9}
 .credit{font-size:.8rem;color:var(--muted);margin-top:6px}
-.hero .credit{color:#cfd8d0;position:absolute;right:20px;bottom:8px;margin:0}
+.hero .txt{bottom:30px}
+.hero p.credit{color:#cfd8d0;max-width:none;font-size:.8rem;margin:0;padding:6px 20px;text-align:right}
 section{padding:46px 0 10px}
 h2{font-size:1.6rem;margin:0 0 14px;line-height:1.2}
 h2 span{color:var(--accent)}
@@ -45,7 +46,6 @@ footer{margin-top:50px;padding:26px 0 40px;border-top:1px solid var(--line);colo
   .grid{grid-template-columns:1fr 1fr;gap:10px}
   figcaption{font-size:.8rem;padding:8px}
   .hero img{height:60vh}
-  .hero .credit{position:static;padding:6px 20px}
   section{padding-top:34px}
 }
 @media (max-width:420px){.grid{grid-template-columns:1fr}}
