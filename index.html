@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Finding Ancient Mesoamerican Architecture in Airborne LiDAR</title>
-<meta name="description" content="An independent research project that turns public airborne LiDAR into bare-earth terrain, relief visualizations and a neural-network detector for ancient Mesoamerican architecture.">
+<meta name="description" content="An independent research project searching public airborne LiDAR maps of Mexico for unrecorded ancient Maya and Mesoamerican buildings hidden under forest and farmland.">
 <meta name="robots" content="index,follow">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -30,15 +30,24 @@
 
 <section id="abstract">
   <h2>Abstract</h2>
-  <p class="lead">This is an independent research project, carried out by Silas together with an AI agent pipeline built on Claude. It asks a simple question: how much ancient architecture is still hidden in LiDAR data that is already public? Airborne LiDAR fires laser pulses from an aircraft; the few pulses that reach the ground beneath the forest reveal the shape of the terrain, including house mounds, platforms, pyramids, causeways and reservoirs built by Maya and neighbouring Mesoamerican societies.</p>
-  <p class="lead">The work runs on two tracks. On the <strong>0.5 m track</strong> the pipeline starts from raw point clouds and builds its own bare-earth terrain models, then converts them into relief visualizations (hillshade, slope, sky-view factor, openness and local relief) that make low mounds stand out. A neural-network detector, trained on a published, expert-labelled Maya benchmark, finds candidate house mounds, platforms and pyramids in those visualizations. This track is detailed but covers only hundreds of square kilometres.</p>
-  <p class="lead">The <strong>5 m track</strong> is the national-scale sweep. It uses Mexico's LiDAR-derived 5 m terrain models from INEGI and covers roughly 103,000 km&sup2;, hundreds of times more ground. At 5 m a house mound is only a couple of pixels, so this track looks for larger structures and groups: pyramids, platforms and plaza or mound groups. A small neural network ranks about 245,000 terrain tiles, an AI judge working to written geomorphological rules examines the best-ranked ~2,500, and survivors are re-checked and compared with published site records. Both tracks end with an AI review and a prior-record check, so that already-known places are flagged as such.</p>
-  <p class="lead">All results are candidates. None has been verified in the field, no one has visited any location, and every candidate is withheld pending review by qualified archaeologists and the relevant heritage authorities. This site shows method, validation and aggregate results only, and shows candidate images only with orientation altered and no scale or location; other images are of well-known, published sites.</p>
+  <p class="lead"><strong>Goal.</strong> The goal of this project is to find ancient buildings that are still hidden under forest and farmland in Mexico: house foundations, raised platforms, pyramids and the remains of whole towns built by the Maya and their neighbours more than a thousand years ago. Many of these places have never been recorded. Knowing where they are helps archaeologists understand how many people lived in the region, how their towns were laid out, and which places need protecting.</p>
+  <p class="lead"><strong>How it works.</strong> The project uses a technology called LiDAR (light detection and ranging). An aircraft sweeps the land with millions of laser pulses. Most bounce off leaves, but some slip through gaps and hit the ground. A computer keeps only those ground hits and builds a detailed 3-D map of the land surface, as if the trees had been removed. On that map, a low mound or a flattened platform made by people stands out from natural hills. Mexican government agencies and research groups have already flown LiDAR over large areas and made it public, but there is far too much of it for anyone to look through by eye.</p>
+  <p class="lead">So this project builds an automated search, in four steps:</p>
+  <ol class="lead">
+    <li><strong>Make the ground visible.</strong> The laser data is turned into shaded terrain maps on which small bumps are easy to see.</li>
+    <li><strong>Flag likely spots.</strong> A computer model, trained on examples that archaeologists have already mapped, learns what ancient structures look like and marks the most promising places.</li>
+    <li><strong>Review each spot.</strong> AI reviewers built on Claude, an AI model made by Anthropic, inspect every flagged image against a written checklist that rules out common look-alikes (eroded hilltops, riverbanks, cattle mounds, modern ponds and buildings), and compare each spot with current satellite photos.</li>
+    <li><strong>Check the records.</strong> Every surviving candidate is compared with published archaeological records, so that places already known are labelled as known.</li>
+  </ol>
+  <p class="lead">Each step was tested on areas where the answers are already known before it was used on new ground. The search runs at two levels of detail: very sharp data (each pixel 0.5 m across) over a few hundred square kilometres, and coarser national maps (5 m pixels) covering about 103,000 km&sup2;, an area about the size of Iceland.</p>
+  <p class="lead"><strong>Preliminary findings.</strong> So far the search has produced 254 candidate places. About four in ten match places that are already in published records, which is good evidence that the method finds real ancient architecture. Others do not match any record we could check and may be unrecorded. None has yet been confirmed on the ground.</p>
+  <p class="lead"><strong>What we hope to learn.</strong> The next steps are to have qualified archaeologists and Mexico's heritage authority (INAH) review the candidates; to estimate how much ancient architecture is still unrecorded in data that is already public; and to show that a low-cost automated search can help archaeologists decide where to look.</p>
+  <p class="lead"><strong>A note on locations.</strong> All results are unconfirmed candidates. No location is published here, because unprotected sites can be looted. Candidate images are shown only with their orientation altered and no scale or place name; the other images are of well-known, published sites.</p>
   <div class="stats">
-    <div class="stat"><b>1.5 cm</b>median height difference between our terrain model and the published reference on the same strip<br><small>99.6% coverage of the reference area</small></div>
-    <div class="stat"><b>0.781</b>detector average precision on the public Chactún benchmark<br><small>held-out test chips, never trained on (IoU 0.3)</small></div>
-    <div class="stat"><b>~103,000 km&sup2;</b>of 5 m national terrain data screened<br><small>about 245,000 tiles ranked, ~2,500 judged</small></div>
-    <div class="stat"><b>P 1.00 / R 0.67</b>AI judge on blind-test 5 m complexes<br><small>p &ge; 0.6; small sample (see the 5 m section)</small></div>
+    <div class="stat"><b>~103,000 km&sup2;</b>of national terrain maps searched<br><small>about 245,000 map tiles scanned by computer</small></div>
+    <div class="stat"><b>254</b>candidate places logged<br><small>about four in ten match published records</small></div>
+    <div class="stat"><b>1.5 cm</b>typical height difference between our 3-D ground map and an expert-made one of the same area</div>
+    <div class="stat"><b>0.78</b>score of the structure-finding model on a standard public test<br><small>1.0 would be perfect</small></div>
     <div class="stat"><b>0</b>locations published<br><small>candidates stay with qualified experts</small></div>
   </div>
 </section>
@@ -64,7 +73,7 @@
         <li><b>1. 5 m terrain tiles</b><small>INEGI, ~1.3 km tiles</small></li>
         <li><b>2. CNN tile scorer</b><small>ranks every tile</small></li>
         <li><b>3. AI judge, written rules</b><small>drainage, background, count, floodplain</small></li>
-        <li><b>4. Re-check + satellite cross-check</b><small>when the judge flags doubt</small></li>
+        <li><b>4. Re-check + satellite cross-check</b><small>every candidate</small></li>
         <li><b>5. Prior-record check</b><small>published records</small></li>
       </ol>
     </div>
@@ -109,7 +118,7 @@
   <ol>
     <li><strong>Tile scoring.</strong> Each tile is described by three channels (relief against a smooth regional surface, relief against a finer local surface, and slope). A small convolutional network (a ResNet-18) ranks every tile. It was trained on sheets inside the footprint of a published database of ceremonial complexes (Inomata et al. 2021). On held-out sheets it reaches a ROC AUC of 0.967 and an average precision of 0.852, and the top 5% of tiles contain 88% of the positives. About 245,000 tiles over roughly 103,000 km&sup2; were ranked in 29 regional sweeps.</li>
     <li><strong>Judging under written rules.</strong> About 2,500 of the highest-scoring tiles were shown to a calibrated AI judge at three scales, each as an exaggerated hillshade beside a local-relief image. The judge works to written geomorphological rules, revised whenever a test exposed a failure, and reads a short regional context note before each batch (for example, rounded earthen mounds are expected on alluvial plains but not in stone-built karst country).</li>
-    <li><strong>Re-check and satellite cross-check.</strong> Every candidate above the bar is re-examined by a fresh judge. Where the first judge flagged a doubt (a possible cattle mound, tank, tree clump or village), a second judge compares the relief with current satellite imagery. Blind judging stays LiDAR-only so the calibration figures stay valid.</li>
+    <li><strong>Re-check and satellite cross-check.</strong> Every candidate above the bar is re-examined by a fresh judge, which compares the relief with current satellite imagery and drops mounds that coincide with a modern object (a house, tank, pond bank, spoil heap or corral). A nearby town, or a church or cemetery on top of a large platform, does not count against a candidate, because ancient platforms are often reused. Blind judging stays LiDAR-only so the calibration figures stay valid.</li>
     <li><strong>Prior-record check.</strong> Survivors are labelled against published records as new, possibly new, probably known, or unchecked where coverage ends.</li>
   </ol>
   <figure class="chartfig"><img src="img/chart-funnel.png" loading="lazy" alt="Bar chart on a log scale: about 245,000 tiles ranked, about 2,500 judged, 110 logged 5 m candidate entries" width="1224" height="561"><figcaption>The 5 m funnel, rough aggregates on a log scale. The 110 logged entries include features that turned out to be already published, which count as validation, and a few that were rejected on re-check.</figcaption></figure>
